@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sadira Firly Tomayahu — Portfolio &amp; CV</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lenis Smooth Scroll + GSAP + ScrollTrigger -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#F7F8F6',     // Soft Alabaster
+            surface: '#EDF1EC',    // Mist Sage
+            ink: '#1E2421',        // Charcoal Pine
+            muted: '#5D6660',      // Soft Slate Sage
+            accent: '#7A3E65',     // Deep Plum / Berry
+            accentDark: '#612F50',
+            sage: '#4B7A63',       // Matcha Sage
+            sageLight: '#E8F0EC',  // Soft Mint
+            line: '#DCE2DA'        // Subtle Sage Border
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+    .lenis.lenis-stopped { overflow: hidden; }
+
+    body {
+      background-color: #F7F8F6;
+      color: #1E2421;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) translateX(0px); }
+      50% { transform: translateY(-16px) translateX(8px); }
+    }
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.95) translateY(14px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .animate-float-slow { animation: floatSlow 10s ease-in-out infinite; }
+    .animate-float-badge { animation: floatBadge 4s ease-in-out infinite; }
+    .animate-modal { animation: modalPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* Editorial Cards */
+    .editorial-card.tilt-card {
+      background-color: #FFFFFF;
+      border: 1px solid #DCE2DA;
+      transition: box-shadow 0.35s ease, border-color 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .editorial-card.tilt-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 40px -14px rgba(30, 36, 33, 0.14);
+      border-color: #7A3E65;
+    }
+
+    .arch-frame { border-radius: 9999px 9999px 28px 28px; }
+    .modal-backdrop {
+      background-color: rgba(30, 36, 33, 0.72);
+      backdrop-filter: blur(8px);
+    }
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #7A3E65, #4B7A63);
+      z-index: 60;
+      width: 0%;
+      transform-origin: left center;
+    }
+    .img-fallback-bg {
+      background: linear-gradient(135deg, #EDF1EC 0%, #F4ECF1 100%);
+    }
+
+    /* Subtle Custom Cursor Dot (Desktop Only) */
+    @media (hover: hover) and (pointer: fine) {
+      #cursor-dot {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 10px;
+        height: 10px;
+        border-radius: 9999px;
+        background: #7A3E65;
+        pointer-events: none;
+        z-index: 99;
+        transform: translate(-50%, -50%);
+        transition: width 0.25s ease, height 0.25s ease, background-color 0.25s ease, opacity 0.25s ease;
+        opacity: 0.7;
+      }
+      #cursor-dot.cursor-active {
+        width: 34px;
+        height: 34px;
+        background: rgba(122, 62, 101, 0.16);
+        border: 1.5px solid #7A3E65;
+        opacity: 1;
+      }
+    }
+    @media (hover: none) {
+      #cursor-dot { display: none; }
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #cv-printable, #cv-printable * { visibility: visible; }
+      #cv-printable {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+      }
+      .no-print { display: none !important; }
+    }
+
+    /* Seamless Scroll-Based Background Color Transition */
+    body {
+      transition: background-color 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .band-home, .band-about, .band-edu, .band-proj, .band-exp, .band-contact {
+      background: transparent !important;
+    }
+
+    /* Infinite Smooth Marquee Ticker */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Button Shimmer Sweep */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.65s ease;
+    }
+    .btn-shimmer:hover::after {
+      left: 140%;
+    }
+
+    /* Active Nav Link */
+    .nav-link {
+      position: relative;
+      padding-bottom: 2px;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 2px;
+      border-radius: 9999px;
+      background-color: #7A3E65;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+    .nav-link.active {
+      color: #7A3E65;
+      font-weight: 700;
+    }
+
+    /* 3D Tilt helper */
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    /* Subtle Hero Badge Pulse Ring */
+    @keyframes softPulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(122, 62, 101, 0.35); }
+      70% { box-shadow: 0 0 0 10px rgba(122, 62, 101, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(122, 62, 101, 0); }
+    }
+    .pulse-ring {
+      animation: softPulseRing 2.6s infinite;
+    }
+
+
+    /* Ensure sticky navbar never clips section titles on jump */
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+
+
+    /* Full-Screen Slide Layout: Home ya Home, About ya About (no clipping on 1366x768 / 1280x720) */
+    .slide-band {
+      min-height: calc(100vh - 68px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Animated Gradient Shimmer on Hero Last Name */
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .text-gradient-anim {
+      background: linear-gradient(90deg, #7A3E65, #4B7A63, #A24E84, #7A3E65);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientShift 6s ease infinite;
+    }
+
+    /* Typewriter Blinking Cursor */
+    @keyframes blinkCaret {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    .caret-blink {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      background-color: #7A3E65;
+      margin-left: 3px;
+      vertical-align: -0.15em;
+      animation: blinkCaret 0.85s step-end infinite;
+    }
+
+    /* Gentle Floating Aurora Ring behind Hero Portrait */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    .aurora-ring {
+      animation: spinSlow 24s linear infinite;
+    }
+
+    /* Scroll Hint Bounce */
+    @keyframes scrollHintBounce {
+      0%, 100% { transform: translateY(0); opacity: 0.7; }
+      50%      { transform: translateY(5px); opacity: 1; }
+    }
+    .scroll-hint {
+      animation: scrollHintBounce 1.8s ease-in-out infinite;
+    }
+
+    /* Ensure sticky navbar never clips section titles */
+    .slide-band[id], section[id] {
+      scroll-margin-top: 68px;
+    }
+
+
+    /* Full-Screen Particle Canvas in Hero */
+    #hero-particles {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Right-Side Interactive Slide Dot Navigation */
+    .slide-dots {
+      position: fixed;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    @media (max-width: 768px) {
+      .slide-dots { display: none; }
+    }
+    .slide-dot {
+      position: relative;
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background: rgba(30, 36, 33, 0.22);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .slide-dot:hover,
+    .slide-dot.active {
+      background: #7A3E65;
+      transform: scale(1.45);
+      box-shadow: 0 0 0 4px rgba(122, 62, 101, 0.16);
+    }
+    .slide-dot::before {
+      content: attr(data-label);
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%) translateX(6px);
+      background: #1E2421;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .slide-dot:hover::before {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    /* Back-to-Top Floating Button */
+    #back-to-top {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 45;
+      width: 42px;
+      height: 42px;
+      border-radius: 9999px;
+      background: #7A3E65;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(122, 62, 101, 0.32);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    #back-to-top.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    #back-to-top:hover {
+      background: #612F50;
+      transform: translateY(-3px);
+    }
+
+
+    /* Project Modal Interactive Carousel / Slider */
+    .pm-carousel-wrap {
+      position: relative;
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1px solid #DCE2DA;
+      background: #F7F8F6;
+    }
+    .pm-carousel-track {
+      display: flex;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .pm-carousel-slide {
+      min-width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      height: 360px;
+    }
+    @media (max-width: 640px) {
+      .pm-carousel-slide { height: 260px; }
+    }
+    .pm-carousel-slide img {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 0.75rem;
+      box-shadow: 0 8px 24px -10px rgba(30, 36, 33, 0.18);
+    }
+    .pm-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #DCE2DA;
+      color: #1E2421;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(30, 36, 33, 0.14);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      z-index: 5;
+    }
+    .pm-nav-btn:hover {
+      background: #7A3E65;
+      color: #FFFFFF;
+      border-color: #7A3E65;
+      transform: translateY(-50%) scale(1.06);
+    }
+    .pm-nav-prev { left: 12px; }
+    .pm-nav-next { right: 12px; }
+    .pm-counter {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(30, 36, 33, 0.75);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      backdrop-filter: blur(4px);
+      z-index: 5;
+    }
+    .pm-thumb {
+      height: 52px;
+      width: 72px;
+      border-radius: 0.5rem;
+      border: 2px solid transparent;
+      overflow: hidden;
+      cursor: pointer;
+      opacity: 0.55;
+      transition: all 0.2s ease;
+      background: #FFFFFF;
+      flex-shrink: 0;
+    }
+    .pm-thumb:hover { opacity: 0.9; }
+    .pm-thumb.active {
+      opacity: 1;
+      border-color: #7A3E65;
+      box-shadow: 0 0 0 2px rgba(122, 62, 101, 0.18);
+    }
+
+
+    /* Animated Accent Shimmer on Section Titles */
+    .section-title-anim {
+      background: linear-gradient(90deg, #1E2421, #7A3E65, #4B7A63, #1E2421);
+      background-size: 260% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientShift 7s ease infinite;
+    }
+
+    /* Animated Subtle Floating Orbs inside Other Sections */
+    @keyframes driftOrb {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50%      { transform: translate(18px, -14px) scale(1.06); }
+    }
+    .section-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(48px);
+      pointer-events: none;
+      animation: driftOrb 9s ease-in-out infinite;
+    }
+
+    /* Interactive Skill Pill Pop */
+    .skill-pill {
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .skill-pill:hover {
+      transform: translateY(-3px) scale(1.04);
+      border-color: #7A3E65;
+      color: #7A3E65;
+      box-shadow: 0 8px 18px -6px rgba(122, 62, 101, 0.22);
+    }
+
+
+    /* Pinned About Left Column (Desktop Only) */
+    @media (min-width: 1024px) {
+      .about-pin-col {
+        position: sticky;
+        top: 104px;
+        align-self: flex-start;
+      }
+    }
+
+    /* Floating / Levitating Animation for Project Cards */
+    @keyframes projectFloat {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+        box-shadow: 0 10px 24px -10px rgba(30, 36, 33, 0.12);
+      }
+      50% {
+        transform: translateY(-12px) rotate(0.45deg);
+        box-shadow: 0 26px 42px -16px rgba(122, 62, 101, 0.22);
+      }
+    }
+    .project-card {
+      animation: projectFloat 4.8s ease-in-out infinite;
+      will-change: transform;
+    }
+    .project-card:nth-child(2) { animation-delay: 0.6s; animation-duration: 5.2s; }
+    .project-card:nth-child(3) { animation-delay: 1.2s; animation-duration: 4.6s; }
+    .project-card:nth-child(4) { animation-delay: 1.8s; animation-duration: 5.5s; }
+    .project-card:nth-child(5) { animation-delay: 2.4s; animation-duration: 5.0s; }
+    .project-card:nth-child(6) { animation-delay: 3.0s; animation-duration: 4.9s; }
+    .project-card:hover {
+      animation-play-state: paused;
+    }
+
+
+    /* Elegant Preloader / Intro Animation */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(135deg, #1E2421 0%, #262E2A 55%, #3A2233 100%);
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.65s ease;
+    }
+    #preloader.hide {
+      transform: translateY(-100%);
+      opacity: 0.98;
+      pointer-events: none;
+    }
+    .preloader-line {
+      width: 220px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 9999px;
+      overflow: hidden;
+      margin-top: 22px;
+    }
+    .preloader-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #E2A8C9, #8DC1A8);
+      border-radius: 9999px;
+      transition: width 0.08s linear;
+    }
+    .preloader-fade {
+      animation: preloaderFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes preloaderFadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+
+    /* Fullscreen Lightbox with Zoom for Project Photos */
+    #lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(15, 19, 17, 0.94);
+      backdrop-filter: blur(10px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    #lightbox-modal.open {
+      display: flex;
+      opacity: 1;
+    }
+    #lightbox-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+      user-select: none;
+    }
+    #lightbox-stage.zoomed {
+      cursor: grab;
+    }
+    #lightbox-stage.dragging {
+      cursor: grabbing;
+    }
+    #lightbox-img {
+      max-width: 92vw;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 0.75rem;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center center;
+    }
+    #lightbox-stage.dragging #lightbox-img {
+      transition: none;
+    }
+    .lb-toolbar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10001;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(30, 36, 33, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 10px;
+      border-radius: 9999px;
+      color: #FFFFFF;
+      backdrop-filter: blur(8px);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .lb-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .lb-btn:hover {
+      background: #7A3E65;
+      transform: scale(1.06);
+    }
+    .lb-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10001;
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background: rgba(30, 36, 33, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .lb-nav:hover {
+      background: #7A3E65;
+      border-color: #7A3E65;
+      transform: translateY(-50%) scale(1.08);
+    }
+    .lb-prev { left: 16px; }
+    .lb-next { right: 16px; }
+    .lb-caption-bar {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10001;
+      background: rgba(30, 36, 33, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      padding: 6px 16px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 500;
+      max-width: 90vw;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pm-carousel-slide img {
+      cursor: zoom-in;
+    }
+
+  </style>
+</head>
+<body class="antialiased selection:bg-accent/15 selection:text-accentDark relative">
+
+  <!-- Elegant Preloader / Intro Loading Screen -->
+  <div id="preloader" class="no-print">
+    <div class="text-center px-6 preloader-fade">
+      <p class="text-[11px] uppercase tracking-[0.35em] text-emerald-200/85 font-semibold mb-3">Portfolio &bull; 2026</p>
+      <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight">
+        Sadira Firly Tomayahu
+      </h1>
+      <p id="preloader-percent" class="mt-4 font-serif text-lg sm:text-xl text-rose-200/90 tabular-nums">0%</p>
+      <div class="preloader-line mx-auto">
+        <div id="preloader-bar" class="preloader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Custom Cursor Follower -->
+  <div id="cursor-dot" class="no-print"></div>
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" class="progress-bar no-print"></div>
+
+  <!-- Interactive Slide Dot Indicator -->
+  <nav class="slide-dots no-print" aria-label="Section navigation">
+    <a href="#home" class="slide-dot active" data-label="Home"></a>
+    <a href="#about" class="slide-dot" data-label="About"></a>
+    <a href="#education" class="slide-dot" data-label="Education"></a>
+    <a href="#projects" class="slide-dot" data-label="Projects"></a>
+    <a href="#experience" class="slide-dot" data-label="Experience"></a>
+    <a href="#contact" class="slide-dot" data-label="Contact"></a>
+  </nav>
+
+  <!-- Floating Back-to-Top Button -->
+  <button id="back-to-top" class="no-print" aria-label="Back to top" onclick="if(lenis){lenis.scrollTo(0);}else{window.scrollTo({top:0,behavior:'smooth'});}">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+
+  <!-- Ambient Soft Orbs -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden -z-10 no-print">
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-accent/10 blur-3xl animate-float-slow"></div>
+    <div class="absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-sage/10 blur-3xl animate-float-slow" style="animation-delay: 2s;"></div>
+    <div class="absolute bottom-10 left-1/4 w-72 h-72 rounded-full bg-emerald-100/40 blur-3xl animate-float-slow" style="animation-delay: 4s;"></div>
+  </div>
+
+  <!-- Sticky Navigation (Logo "Sadira." Dihapus — Bersih & Minimalis) -->
+  <header class="sticky top-0 z-40 bg-canvas/90 backdrop-blur-md border-b border-line no-print">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
+        <a href="#home" class="nav-link hover:text-accent transition-colors">Home</a>
+        <a href="#about" class="nav-link hover:text-accent transition-colors">About</a>
+        <a href="#education" class="nav-link hover:text-accent transition-colors">Education</a>
+        <a href="#projects" class="nav-link hover:text-accent transition-colors">Projects</a>
+        <a href="#experience" class="nav-link hover:text-accent transition-colors">Experience</a>
+        <a href="#contact" class="nav-link hover:text-accent transition-colors">Contact</a>
+      </nav>
+
+      <!-- Mobile menu button (visible on small screens) -->
+      <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg border border-line text-ink bg-white" aria-label="Toggle Menu">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+      <div class="flex items-center gap-2.5 ml-auto">
+        <button onclick="openCVModal()" class="magnetic inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent text-white text-xs font-semibold tracking-wide hover:bg-accentDark hover:shadow-md transition-all cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          View CV
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 pt-2 border-t border-line bg-canvas space-y-2 text-sm font-medium text-muted">
+      <a href="#home" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-accent">Home</a>
+      <a href="#about" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-accent">About</a>
+      <a href="#education" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-accent">Education</a>
+      <a href="#projects" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-accent">Projects</a>
+      <a href="#experience" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-accent">Experience</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-accent">Contact</a>
+    </div>
+  </header>
+
+  <main class="w-full">
+
+    <!-- 01. HOME / HERO -->
+    <div id="home" class="band-home slide-band border-b border-line/60 relative overflow-hidden">
+      <canvas id="hero-particles"></canvas>
+      <section class="relative z-10 max-w-6xl mx-auto w-full px-6 py-8 md:py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <div class="lg:col-span-7 space-y-4 md:space-y-5 text-center lg:text-left">
+        <div class="hero-stagger pulse-ring inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-line text-xs font-semibold uppercase tracking-widest text-accent shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+          Portfolio &bull; 2026
+        </div>
+
+        <div class="space-y-3">
+          <p class="hero-stagger text-xs sm:text-sm font-semibold uppercase tracking-widest text-sage min-h-[1.25rem]"><span id="typewriter-text">Informatics Engineering Undergraduate</span><span class="caret-blink"></span></p>
+          <h1 class="hero-stagger font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.18]">
+            <span class="text-gradient-anim inline-block pb-2">Sadira Firly Tomayahu</span>
+          </h1>
+        </div>
+
+        <p class="hero-stagger text-muted text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+          Exploring the intersection of <strong class="text-ink font-semibold">Internet of Things (IoT)</strong>, <strong class="text-ink font-semibold">Software System Design</strong>, and <strong class="text-ink font-semibold">Computer Networking</strong> through hands-on academic research and engineering projects at Universitas Paramadina.
+        </p>
+
+        <div class="hero-stagger flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+          <a href="#projects" class="magnetic btn-shimmer px-6 py-3 rounded-full bg-ink text-white text-sm font-semibold hover:bg-accent hover:shadow-lg transition-all">
+            Explore Projects &darr;
+          </a>
+          <a href="#about" class="magnetic px-6 py-3 rounded-full bg-white border border-line hover:border-accent text-ink text-sm font-semibold transition-all shadow-sm">
+            About &rarr;
+          </a>
+        </div>
+
+        <!-- Mini Stats (Animated Counter) -->
+        <div class="hero-stagger grid grid-cols-3 gap-4 pt-4 border-t border-line max-w-lg mx-auto lg:mx-0">
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl font-bold text-ink"><span class="counter" data-target="6" data-pad="true">06</span></p>
+            <p class="text-xs text-muted font-medium mt-0.5">Academic Projects</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl font-bold text-accent"><span class="counter" data-target="3" data-pad="true">03</span></p>
+            <p class="text-xs text-muted font-medium mt-0.5">Campus Committees</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl font-bold text-sage">IoT &amp; Net</p>
+            <p class="text-xs text-muted font-medium mt-0.5">Core Focus Areas</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Portrait Frame with Parallax -->
+      <div class="lg:col-span-5 flex justify-center lg:justify-end">
+        <div id="hero-portrait-wrap" class="relative w-60 sm:w-64 lg:w-72">
+          <!-- Soft Rotating Accent Ring -->
+          <div class="pointer-events-none absolute -inset-3 rounded-full border border-dashed border-accent/30 aurora-ring"></div>
+          <div class="arch-frame bg-white border-2 border-line p-2.5 shadow-lg relative">
+            <div class="arch-frame overflow-hidden aspect-[4/5] img-fallback-bg flex items-start justify-center">
+              <img src="./assets/profile-hero.png" alt="Sadira Firly Tomayahu"
+                   class="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105" />
+            </div>
+          </div>
+          <div id="hero-badge-left" class="absolute -bottom-4 -left-4 bg-white border border-line px-4 py-2.5 rounded-2xl shadow-md animate-float-badge">
+            <p class="text-[11px] uppercase tracking-wider text-muted font-semibold">Based in</p>
+            <p class="text-xs font-bold text-ink">Bekasi, West Java, ID</p>
+          </div>
+          <div id="hero-badge-right" class="absolute top-8 -right-4 bg-sage text-white px-3.5 py-1.5 rounded-full text-xs font-semibold shadow-md animate-float-badge" style="animation-delay: 1.2s;">
+            Junior IoT Developer
+          </div>
+        </div>
+      </div>
+      </section>
+    </div>
+
+    <!-- Smooth Infinite Marquee Ticker -->
+    <div class="marquee-wrap w-full overflow-hidden bg-ink text-white/90 py-3.5 border-y border-white/10 no-print select-none">
+      <div class="marquee-track text-xs font-semibold uppercase tracking-[0.22em]">
+        <span class="mx-6 flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-rose-300"></span>Internet of Things (ESP32 &amp; Blynk)</span>
+        <span class="mx-6 flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>Software System Design &amp; UML</span>
+        <span class="mx-6 flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>AI &bull; KM &bull; DSS Concepts</span>
+        <span class="mx-6 flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-rose-300"></span>Computer Networking &amp; QoS TIPHON</span>
+        <span class="mx-6 flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>UI/UX Prototyping</span>
+        <span class="mx-6 flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>Linux Administration</span>
+        <!-- duplicate for seamless loop -->
+        <span class="mx-6 flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-rose-300"></span>Internet of Things (ESP32 &amp; Blynk)</span>
+        <span class="mx-6 flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>Software System Design &amp; UML</span>
+        <span class="mx-6 flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>AI &bull; KM &bull; DSS Concepts</span>
+        <span class="mx-6 flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-rose-300"></span>Computer Networking &amp; QoS TIPHON</span>
+        <span class="mx-6 flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>UI/UX Prototyping</span>
+        <span class="mx-6 flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>Linux Administration</span>
+      </div>
+    </div>
+
+    <!-- 02. ABOUT -->
+    <div id="about" class="band-about slide-band border-b border-line/60 relative overflow-hidden">
+      <div class="section-orb w-64 h-64 bg-accent/10 -top-12 -right-12"></div>
+      <div class="section-orb w-56 h-56 bg-sage/10 bottom-0 -left-10" style="animation-delay:2.5s;"></div>
+      <div class="max-w-6xl mx-auto w-full px-6 py-10 md:py-12">
+        <section class="gsap-section bg-white/90 backdrop-blur-sm border border-line rounded-3xl p-8 sm:p-12 shadow-sm">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-4 flex justify-center about-pin-col">
+          <div class="w-56 sm:w-64 arch-frame bg-canvas border border-line p-2.5 shadow-sm">
+            <div class="arch-frame overflow-hidden aspect-[4/5] img-fallback-bg flex items-start justify-center">
+              <img src="./assets/profile-about.png" alt="Sadira Firly Tomayahu - About"
+                   class="w-full h-full object-cover object-top scale-110 translate-x-[8%] transition-transform duration-700 hover:scale-[1.15]" />
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 space-y-5 text-muted leading-relaxed text-base">
+          <div class="space-y-1.5">
+            <p class="text-xs font-semibold uppercase tracking-widest text-accent">01 &mdash; Introduction</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold section-title-anim inline-block">About</h2>
+          </div>
+
+          <p>
+            Hello! I am <strong class="text-ink font-semibold">Sadira Firly Tomayahu</strong>, an Informatics Engineering undergraduate student at <strong class="text-ink font-semibold">Universitas Paramadina</strong>. I have a strong passion for information technology, particularly in the areas of <strong class="text-ink font-semibold">Internet of Things (IoT)</strong>, <strong class="text-ink font-semibold">software engineering</strong>, and <strong class="text-ink font-semibold">computer networking</strong>.
+          </p>
+          <p>
+            Throughout my academic journey, I have explored foundational and applied computing concepts through structured coursework, laboratory practicums, and collaborative projects. I enjoy hands-on experimentation, continuous learning, and translating technical requirements into practical, technology-driven solutions.
+          </p>
+
+          <div class="pt-2 flex flex-wrap gap-2">
+            <span class="skill-pill px-3.5 py-1.5 rounded-full bg-canvas border border-line text-xs font-semibold text-ink cursor-default">Internet of Things (ESP32 &amp; Blynk)</span>
+            <span class="skill-pill px-3.5 py-1.5 rounded-full bg-canvas border border-line text-xs font-semibold text-ink cursor-default">System Design &amp; UML</span>
+            <span class="skill-pill px-3.5 py-1.5 rounded-full bg-canvas border border-line text-xs font-semibold text-ink cursor-default">Network QoS &amp; Router Config</span>
+            <span class="skill-pill px-3.5 py-1.5 rounded-full bg-canvas border border-line text-xs font-semibold text-ink cursor-default">Web Development</span>
+            <span class="skill-pill px-3.5 py-1.5 rounded-full bg-canvas border border-line text-xs font-semibold text-ink cursor-default">Linux Administration</span>
+          </div>
+        </div>
+      </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- 03. EDUCATION -->
+    <div id="education" class="band-edu slide-band border-b border-line/60 relative overflow-hidden">
+      <div class="section-orb w-64 h-64 bg-sage/15 -top-10 -left-10"></div>
+      <section class="gsap-section max-w-6xl mx-auto w-full px-6 py-10 md:py-12 space-y-8">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest text-accent mb-1">02 &mdash; Academic Background</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold section-title-anim inline-block">Education</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 gsap-stagger-grid">
+        <div class="gsap-stagger-item editorial-card tilt-card rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div class="p-7 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-bold">2024 &ndash; Present</span>
+              <span class="text-xs font-semibold text-sage">Undergraduate</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-ink pt-1">Universitas Paramadina</h3>
+            <p class="text-sm font-semibold text-sage">Bachelor of Informatics Engineering (Teknik Informatika)</p>
+            <p class="text-sm text-muted leading-relaxed">
+              Focusing on software engineering, Internet of Things architecture, computer networks, operating systems, and applied research methodologies.
+            </p>
+          </div>
+        </div>
+
+        <div class="gsap-stagger-item editorial-card tilt-card rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div class="p-7 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-surface text-ink text-xs font-bold">2021 &ndash; 2024</span>
+              <span class="text-xs font-semibold text-muted">High School</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-ink pt-1">SMA Negeri 1 Cikarang Selatan</h3>
+            <p class="text-sm font-semibold text-muted">Social Sciences Track (IPS)</p>
+            <p class="text-sm text-muted leading-relaxed">
+              Graduated in 2024; built foundational analytical, communication, and collaborative teamwork skills across student activities.
+            </p>
+          </div>
+        </div>
+      </div>
+      </section>
+    </div>
+
+    <!-- 04. SELECTED PROJECTS -->
+    <div id="projects" class="band-proj slide-band border-b border-line/60 relative overflow-hidden">
+      <div class="section-orb w-72 h-72 bg-amber-200/20 top-10 -right-16"></div>
+      <section class="gsap-section max-w-6xl mx-auto w-full px-6 py-10 md:py-12 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-accent mb-1">03 &mdash; Case Studies &amp; Practicums</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold section-title-anim inline-block">Academic Projects</h2>
+          <p class="text-xs text-muted mt-1">Click any project card to view full details, documentation gallery, &amp; outcomes.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5" id="project-filters">
+          <button onclick="filterProjects('all')" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ink text-white transition-all cursor-pointer" data-filter="all">All (06)</button>
+          <button onclick="filterProjects('iot')" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-line text-muted hover:text-ink transition-all cursor-pointer" data-filter="iot">IoT</button>
+          <button onclick="filterProjects('software')" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-line text-muted hover:text-ink transition-all cursor-pointer" data-filter="software">Software &amp; OS</button>
+          <button onclick="filterProjects('network')" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-line text-muted hover:text-ink transition-all cursor-pointer" data-filter="network">Networking</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 gsap-stagger-grid">
+        <article onclick="openProjectModal(0)" class="gsap-stagger-item editorial-card tilt-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group project-card" data-category="software">
+          <div class="relative h-48 overflow-hidden img-fallback-bg border-b border-line">
+            <img src="./assets/project1-ui.png" alt="BOWAR App UI Mockup" class="w-full h-full object-contain p-2 bg-[#0F1221] transition-transform duration-500 group-hover:scale-105" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-accent text-[11px] font-bold shadow-sm">01 &bull; Software</span>
+          </div>
+          <div class="p-6 flex flex-col flex-1 justify-between space-y-4">
+            <div class="space-y-2">
+              <h3 class="font-serif text-xl font-bold text-ink group-hover:text-accent transition-colors">BOWAR (Booking Warnet)</h3>
+              <p class="text-xs text-muted leading-relaxed">Web-based internet caf&eacute; reservation system complete with UML diagrams &amp; interactive UI prototype.</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-line/70">
+              <span class="text-xs font-semibold text-sage">UML &amp; UI Prototyping</span>
+              <span class="text-xs font-bold text-ink group-hover:text-accent group-hover:translate-x-1 transition-all inline-flex items-center gap-1">View Details &rarr;</span>
+            </div>
+          </div>
+        </article>
+
+        <article onclick="openProjectModal(1)" class="gsap-stagger-item editorial-card tilt-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group project-card" data-category="iot">
+          <div class="relative h-48 overflow-hidden img-fallback-bg border-b border-line">
+            <img src="./assets/project2-diagram.png" alt="IoT Hydroponic NFT System" class="w-full h-full object-contain p-3 bg-white transition-transform duration-500 group-hover:scale-105" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-sage text-[11px] font-bold shadow-sm">02 &bull; IoT</span>
+          </div>
+          <div class="p-6 flex flex-col flex-1 justify-between space-y-4">
+            <div class="space-y-2">
+              <h3 class="font-serif text-xl font-bold text-ink group-hover:text-accent transition-colors">IoT Hydroponic System</h3>
+              <p class="text-xs text-muted leading-relaxed">Automated hydroponic nutrient monitoring &amp; control using ESP32, moisture sensors, and Blynk.</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-line/70">
+              <span class="text-xs font-semibold text-sage">ESP32 &amp; MQTT</span>
+              <span class="text-xs font-bold text-ink group-hover:text-accent group-hover:translate-x-1 transition-all inline-flex items-center gap-1">View Details &rarr;</span>
+            </div>
+          </div>
+        </article>
+
+        <article onclick="openProjectModal(2)" class="gsap-stagger-item editorial-card tilt-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group project-card" data-category="network">
+          <div class="relative h-48 overflow-hidden img-fallback-bg border-b border-line">
+            <img src="./assets/project3-charts.png" alt="Campus WiFi QoS Charts" class="w-full h-full object-contain p-3 bg-white transition-transform duration-500 group-hover:scale-105" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-accent text-[11px] font-bold shadow-sm">03 &bull; Networking</span>
+          </div>
+          <div class="p-6 flex flex-col flex-1 justify-between space-y-4">
+            <div class="space-y-2">
+              <h3 class="font-serif text-xl font-bold text-ink group-hover:text-accent transition-colors">Campus Wi-Fi QoS Analysis</h3>
+              <p class="text-xs text-muted leading-relaxed">Campus Wi-Fi bandwidth &amp; stability analysis evaluated against TIPHON QoS standards.</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-line/70">
+              <span class="text-xs font-semibold text-sage">Wireshark &amp; iPerf</span>
+              <span class="text-xs font-bold text-ink group-hover:text-accent group-hover:translate-x-1 transition-all inline-flex items-center gap-1">View Details &rarr;</span>
+            </div>
+          </div>
+        </article>
+
+        <article onclick="openProjectModal(3)" class="gsap-stagger-item editorial-card tilt-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group project-card" data-category="network">
+          <div class="relative h-48 overflow-hidden img-fallback-bg border-b border-line">
+            <img src="./assets/project4-packettracer.png" alt="Cisco Packet Tracer Topology" class="w-full h-full object-contain p-2 bg-white transition-transform duration-500 group-hover:scale-105" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-sage text-[11px] font-bold shadow-sm">04 &bull; Networking</span>
+          </div>
+          <div class="p-6 flex flex-col flex-1 justify-between space-y-4">
+            <div class="space-y-2">
+              <h3 class="font-serif text-xl font-bold text-ink group-hover:text-accent transition-colors">Router &amp; DHCP Setup</h3>
+              <p class="text-xs text-muted leading-relaxed">TP-Link router configuration, WPA security, automated IP allocation (DHCP), and topology simulation.</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-line/70">
+              <span class="text-xs font-semibold text-sage">TP-Link &amp; Packet Tracer</span>
+              <span class="text-xs font-bold text-ink group-hover:text-accent group-hover:translate-x-1 transition-all inline-flex items-center gap-1">View Details &rarr;</span>
+            </div>
+          </div>
+        </article>
+
+        <article onclick="openProjectModal(4)" class="gsap-stagger-item editorial-card tilt-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group project-card" data-category="software">
+          <div class="relative h-48 overflow-hidden img-fallback-bg border-b border-line">
+            <img src="./assets/project5-slide.png" alt="Linux Fedora vs Ubuntu" class="w-full h-full object-contain p-2 bg-white transition-transform duration-500 group-hover:scale-105" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-accent text-[11px] font-bold shadow-sm">05 &bull; OS</span>
+          </div>
+          <div class="p-6 flex flex-col flex-1 justify-between space-y-4">
+            <div class="space-y-2">
+              <h3 class="font-serif text-xl font-bold text-ink group-hover:text-accent transition-colors">Linux Fedora vs. Ubuntu</h3>
+              <p class="text-xs text-muted leading-relaxed">Comparative study of Linux architecture, SELinux security, and performance using VirtualBox.</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-line/70">
+              <span class="text-xs font-semibold text-sage">VirtualBox &amp; SELinux</span>
+              <span class="text-xs font-bold text-ink group-hover:text-accent group-hover:translate-x-1 transition-all inline-flex items-center gap-1">View Details &rarr;</span>
+            </div>
+          </div>
+        </article>
+        <article onclick="openProjectModal(5)" class="gsap-stagger-item editorial-card tilt-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group project-card" data-category="software">
+          <div class="relative h-48 overflow-hidden img-fallback-bg border-b border-line">
+            <img src="./assets/project6-alfagift.png" alt="Smart Budget Planner Alfagift UI" class="w-full h-full object-contain p-2 bg-white transition-transform duration-500 group-hover:scale-105" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-accent text-[11px] font-bold shadow-sm">06 &bull; AI / KM / DSS</span>
+          </div>
+          <div class="p-6 flex flex-col flex-1 justify-between space-y-4">
+            <div class="space-y-2">
+              <h3 class="font-serif text-xl font-bold text-ink group-hover:text-accent transition-colors">Alfagift Smart Budget Planner</h3>
+              <p class="text-xs text-muted leading-relaxed">Feature design for an AI, Knowledge Management, &amp; Decision Support System budget planner on the Alfagift app.</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-line/70">
+              <span class="text-xs font-semibold text-sage">AI &bull; KM &bull; DSS</span>
+              <span class="text-xs font-bold text-ink group-hover:text-accent group-hover:translate-x-1 transition-all inline-flex items-center gap-1">View Details &rarr;</span>
+            </div>
+          </div>
+        </article>
+      </div>
+      </section>
+    </div>
+
+    <!-- 05. EXPERIENCE & ACTIVITIES -->
+    <div id="experience" class="band-exp slide-band border-b border-line/60 relative overflow-hidden">
+      <div class="section-orb w-64 h-64 bg-teal-200/20 -bottom-10 -left-10"></div>
+      <section class="gsap-section max-w-6xl mx-auto w-full px-6 py-10 md:py-12 space-y-10">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest text-accent mb-1">04 &mdash; Leadership &amp; Teamwork</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold section-title-anim inline-block">Experience &amp; Campus Activities</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 gsap-stagger-grid">
+        <div class="gsap-stagger-item editorial-card tilt-card rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="overflow-hidden border-b border-line img-fallback-bg">
+              <img src="./assets/exp-grapasprada.png" alt="Panitia Grapasprada 2025" class="w-full h-48 object-cover transition-transform duration-500 hover:scale-105" />
+            </div>
+            <div class="p-6 space-y-3">
+              <span class="px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-bold">2025</span>
+              <h3 class="font-serif text-xl font-bold text-ink">Squad Coordinator (Penanggung Jawab Regu)</h3>
+              <p class="text-xs font-semibold uppercase tracking-wider text-sage">GRAPASPRADA 2025 Committee</p>
+              <p class="text-sm text-muted leading-relaxed">
+                Coordinated squad members throughout the event series, ensuring clear communication, adherence to schedules, and cohesive team execution.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gsap-stagger-item editorial-card tilt-card rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="overflow-hidden border-b border-line img-fallback-bg">
+              <img src="./assets/exp-reformatics.png" alt="Reformatics 25 Committee" class="w-full h-48 object-cover transition-transform duration-500 hover:scale-105" />
+            </div>
+            <div class="p-6 space-y-3">
+              <span class="px-3 py-1 rounded-full bg-sageLight text-sage text-xs font-bold">2025</span>
+              <h3 class="font-serif text-xl font-bold text-ink">Food &amp; Beverage Division Member</h3>
+              <p class="text-xs font-semibold uppercase tracking-wider text-sage">REFORMATICS 25 Committee</p>
+              <p class="text-sm text-muted leading-relaxed">
+                Managed catering preparation, logistics coordination, and timely meal distribution for participants and organizing committee members.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gsap-stagger-item editorial-card tilt-card rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="overflow-hidden border-b border-line img-fallback-bg">
+              <img src="./assets/exp-iprouting.png" alt="IP Routing 2025 Committee" class="w-full h-48 object-cover transition-transform duration-500 hover:scale-105" />
+            </div>
+            <div class="p-6 space-y-3">
+              <span class="px-3 py-1 rounded-full bg-surface text-ink text-xs font-bold">2025</span>
+              <h3 class="font-serif text-xl font-bold text-ink">Food &amp; Beverage Division Member</h3>
+              <p class="text-xs font-semibold uppercase tracking-wider text-sage">IP ROUTING 2025 Committee</p>
+              <p class="text-sm text-muted leading-relaxed">
+                Handled hospitality logistics, supply readiness, and scheduled meal distribution across event sessions and committee gatherings.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      </section>
+    </div>
+
+    <!-- 06. CONTACT -->
+    <div id="contact" class="band-contact slide-band">
+      <div class="max-w-6xl mx-auto w-full px-6 py-10 md:py-12">
+        <section class="gsap-section bg-ink text-white rounded-3xl p-8 sm:p-12 overflow-hidden shadow-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-4 flex justify-center">
+          <div class="w-56 sm:w-64 arch-frame overflow-hidden border-2 border-white/20 shadow-xl aspect-[4/5] bg-gradient-to-b from-white/10 to-sage/30">
+            <img src="./assets/profile-contact.png" alt="Sadira Firly Tomayahu" class="w-full h-full object-cover object-top" />
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 space-y-6 text-center lg:text-left">
+          <div class="space-y-2">
+            <p class="text-xs font-semibold uppercase tracking-widest text-rose-300">05 &mdash; Get In Touch</p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold">Let&rsquo;s Connect</h2>
+            <p class="text-white/80 text-sm sm:text-base max-w-xl mx-auto lg:mx-0">
+              Open for internships, academic collaborations, and entry-level IoT or web development opportunities.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-left">
+            <button onclick="copyText('+628979296828', 'Phone Number')" class="magnetic flex items-center gap-3.5 p-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 transition-all cursor-pointer text-left w-full">
+              <span class="w-9 h-9 rounded-full bg-accent text-white flex items-center justify-center shrink-0 font-bold text-xs">WA</span>
+              <div class="min-w-0 text-left">
+                <p class="text-[11px] uppercase tracking-wider text-white/65">Phone / WhatsApp</p>
+                <p class="text-sm font-semibold">+62 897-9296-828</p>
+              </div>
+            </button>
+
+            <button onclick="copyText('sadirafirly14@gmail.com', 'Email')" class="magnetic flex items-center gap-3.5 p-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 transition-all cursor-pointer text-left w-full">
+              <span class="w-9 h-9 rounded-full bg-sage text-white flex items-center justify-center shrink-0 font-bold text-xs">@</span>
+              <div class="min-w-0 text-left truncate">
+                <p class="text-[11px] uppercase tracking-wider text-white/65">Gmail</p>
+                <p class="text-sm font-semibold truncate">sadirafirly14@gmail.com</p>
+              </div>
+            </button>
+
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="magnetic flex items-center gap-3.5 p-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 transition-all text-left w-full">
+              <span class="w-9 h-9 rounded-full bg-white/15 text-white flex items-center justify-center shrink-0 font-bold text-xs">in</span>
+              <div class="min-w-0 text-left">
+                <p class="text-[11px] uppercase tracking-wider text-white/65">LinkedIn</p>
+                <p class="text-sm font-semibold">Sadira Firly Tomayahu</p>
+              </div>
+            </a>
+
+            <a href="https://github.com/diraaaft14-del" target="_blank" rel="noopener" class="magnetic flex items-center gap-3.5 p-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 transition-all text-left w-full">
+              <span class="w-9 h-9 rounded-full bg-white/15 text-white flex items-center justify-center shrink-0 font-bold text-xs">GH</span>
+              <div class="min-w-0 text-left">
+                <p class="text-[11px] uppercase tracking-wider text-white/65">GitHub</p>
+                <p class="text-sm font-semibold">Sadira Firly Tomayahu (@diraaaft14-del)</p>
+              </div>
+            </a>
+
+            <a href="https://www.instagram.com/diraaaft" target="_blank" rel="noopener" class="magnetic flex items-center gap-3.5 p-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 transition-all text-left w-full sm:col-span-2">
+              <span class="w-9 h-9 rounded-full bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center shrink-0 font-bold text-xs">IG</span>
+              <div class="min-w-0 text-left">
+                <p class="text-[11px] uppercase tracking-wider text-white/65">Instagram</p>
+                <p class="text-sm font-semibold">@diraaaft</p>
+              </div>
+            </a>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs text-white/75">
+            <span>📍 Bekasi, West Java, Indonesia</span>
+          </div>
+        </div>
+      </div>
+        </section>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="border-t border-line py-8 text-center text-xs text-muted no-print">
+    <p>&copy; 2026 Sadira Firly Tomayahu &bull; Portfolio &amp; Curriculum Vitae</p>
+  </footer>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div id="project-modal" data-lenis-prevent class="fixed inset-0 z-50 hidden modal-backdrop overflow-y-auto p-4 sm:p-8">
+    <div class="max-w-4xl mx-auto bg-white border border-line rounded-3xl shadow-2xl overflow-hidden my-6 animate-modal">
+      <div class="bg-ink text-white px-6 py-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="pm-badge" class="px-2.5 py-0.5 rounded-full bg-accent text-white text-[11px] font-bold shrink-0">01</span>
+          <h3 id="pm-title" class="font-serif font-bold text-base sm:text-lg truncate">Project Title</h3>
+        </div>
+        <button onclick="closeProjectModal()" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-bold cursor-pointer shrink-0">
+          &times; Close
+        </button>
+      </div>
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="space-y-3">
+          <div class="pm-carousel-wrap" id="pm-carousel">
+            <span id="pm-counter" class="pm-counter">1 / 1</span>
+            <div id="pm-carousel-track" class="pm-carousel-track"></div>
+            <button type="button" id="pm-prev" onclick="moveSlide(-1)" class="pm-nav-btn pm-nav-prev" aria-label="Previous image">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button type="button" id="pm-next" onclick="moveSlide(1)" class="pm-nav-btn pm-nav-next" aria-label="Next image">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <p id="pm-caption" class="text-xs font-semibold text-muted"></p>
+            <div id="pm-dots" class="flex items-center gap-1.5"></div>
+          </div>
+          <div id="pm-thumbs" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+        </div>
+        <div class="space-y-4">
+          <p id="pm-problem" class="text-sm text-muted leading-relaxed"></p>
+          <div class="space-y-2">
+            <p id="pm-role" class="text-xs font-bold uppercase tracking-wider text-sage"></p>
+            <ul id="pm-contributions" class="space-y-1.5 text-sm text-muted"></ul>
+          </div>
+          <p id="pm-impact" class="text-sm text-muted bg-canvas border border-line rounded-xl p-4"></p>
+          <div id="pm-tags" class="flex flex-wrap gap-2 pt-1"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE CV MODAL -->
+  <div id="cv-modal" data-lenis-prevent class="fixed inset-0 z-50 hidden modal-backdrop overflow-y-auto p-4 sm:p-8">
+    <div class="max-w-4xl mx-auto bg-canvas border border-line rounded-3xl shadow-2xl overflow-hidden my-4 animate-modal">
+      <div class="sticky top-0 z-10 bg-ink text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3 no-print">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-accent"></span>
+          <span class="font-serif font-bold text-base">Curriculum Vitae &mdash; Sadira Firly Tomayahu</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <a href="./assets/CV-Sadira-Firly-Tomayahu.pdf" download="CV-Sadira-Firly-Tomayahu.pdf" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-semibold transition-colors">
+            Download Original PDF
+          </a>
+          <button onclick="closeCVModal()" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-bold cursor-pointer" aria-label="Close CV">
+            &times; Close
+          </button>
+        </div>
+      </div>
+
+      <div id="cv-printable" class="p-6 sm:p-10 space-y-8 bg-white text-ink">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-6 border-b border-line">
+          <div class="flex items-center gap-5">
+            <img src="./assets/profile-contact.png" alt="Sadira Firly Tomayahu" class="w-20 h-20 rounded-full object-cover object-top border-2 border-accent bg-surface shrink-0" />
+            <div>
+              <h2 class="font-serif text-3xl font-bold text-ink">Sadira Firly Tomayahu</h2>
+              <p class="text-sm font-semibold text-accent">Junior IoT Developer &bull; Informatics Engineering Student</p>
+              <p class="text-xs text-muted mt-1">Bekasi, West Java &bull; 0897-9296-828 &bull; sadirafirly14@gmail.com &bull; GitHub: diraaaaft14-del &bull; IG: @diraaaft</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-sage">Profile Summary</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Informatics Engineering student at Universitas Paramadina with an interest in Internet of Things (IoT) development and technology. Familiar with basic programming, web development, and IoT concepts through academic projects and coursework. Eager to learn new technologies, improve technical skills, and gain practical experience in developing innovative solutions.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+          <div class="md:col-span-5 space-y-6">
+            <div class="space-y-2.5">
+              <h3 class="text-xs font-bold uppercase tracking-widest text-sage">Technical Skills</h3>
+              <ul class="text-sm text-ink space-y-1">
+                <li>&bull; Basic IoT (ESP32, Sensors, Blynk)</li>
+                <li>&bull; Basic Programming</li>
+                <li>&bull; Web Development &amp; UI Prototyping</li>
+                <li>&bull; Machine Learning Fundamentals</li>
+                <li>&bull; Networking Fundamentals (QoS, DHCP)</li>
+              </ul>
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 class="text-xs font-bold uppercase tracking-widest text-sage">Soft Skills</h3>
+              <ul class="text-sm text-ink space-y-1">
+                <li>&bull; Teamwork &amp; Coordination</li>
+                <li>&bull; Willingness to Learn</li>
+                <li>&bull; Adaptability</li>
+                <li>&bull; Communication</li>
+              </ul>
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 class="text-xs font-bold uppercase tracking-widest text-sage">Languages</h3>
+              <ul class="text-sm text-ink space-y-1">
+                <li>&bull; Indonesian &mdash; Native</li>
+                <li>&bull; English &mdash; Basic</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="md:col-span-7 space-y-6">
+            <div class="space-y-3">
+              <h3 class="text-xs font-bold uppercase tracking-widest text-sage">Experience</h3>
+              <div>
+                <div class="flex justify-between items-baseline">
+                  <h4 class="font-bold text-sm text-ink">Food &amp; Beverage Committee Member</h4>
+                  <span class="text-xs font-semibold text-accent">2025</span>
+                </div>
+                <p class="text-xs font-semibold text-muted">IP ROUTING 2025 &amp; REFORMATICS 25</p>
+                <ul class="text-xs text-muted space-y-1 mt-1.5 leading-relaxed">
+                  <li>&bull; Assisted in preparing and distributing meals and beverages for participants, committee members, and guests.</li>
+                  <li>&bull; Helped coordinate catering, food supplies, and meal distribution during events.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="flex justify-between items-baseline">
+                  <h4 class="font-bold text-sm text-ink">Squad Coordinator (Penanggung Jawab Regu)</h4>
+                  <span class="text-xs font-semibold text-accent">2025</span>
+                </div>
+                <p class="text-xs font-semibold text-muted">GRAPASPRADA 2025</p>
+                <p class="text-xs text-muted mt-1 leading-relaxed">&bull; Coordinated squad members and ensured alignment with event schedules and guidelines.</p>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <h3 class="text-xs font-bold uppercase tracking-widest text-sage">Academic Projects</h3>
+              <div>
+                <h4 class="font-bold text-sm text-ink">IoT-Based Hydroponic Monitoring and Control System</h4>
+                <p class="text-xs text-muted mt-1 leading-relaxed">&bull; Designed an IoT hydroponic system concept for lettuce cultivation using ESP32, sensors, water pump, and Blynk.</p>
+              </div>
+              <div>
+                <h4 class="font-bold text-sm text-ink">Smart Budget Planner — Alfagift (AI, KM &amp; DSS)</h4>
+                <p class="text-xs text-muted mt-1 leading-relaxed">&bull; Designed an AI, Knowledge Management, and Decision Support System feature concept and UI prototype for smarter online grocery budgeting.</p>
+              </div>
+              <div>
+                <h4 class="font-bold text-sm text-ink">BOWAR (Booking Warnet)</h4>
+                <p class="text-xs text-muted mt-1 leading-relaxed">&bull; Designed a web-based reservation system concept and UML architecture for online internet caf&eacute; computer booking.</p>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 class="text-xs font-bold uppercase tracking-widest text-sage">Education</h3>
+              <div>
+                <div class="flex justify-between items-baseline">
+                  <h4 class="font-bold text-sm text-ink">Universitas Paramadina</h4>
+                  <span class="text-xs font-semibold text-accent">2024 &ndash; Present</span>
+                </div>
+                <p class="text-xs text-muted">Bachelor of Informatics Engineering</p>
+              </div>
+              <div>
+                <div class="flex justify-between items-baseline">
+                  <h4 class="font-bold text-sm text-ink">SMA Negeri 1 Cikarang Selatan</h4>
+                  <span class="text-xs font-semibold text-muted">2021 &ndash; 2024</span>
+                </div>
+                <p class="text-xs text-muted">Social Sciences (IPS)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- FULLSCREEN LIGHTBOX WITH ZOOM -->
+  <div id="lightbox-modal" data-lenis-prevent class="no-print" role="dialog" aria-modal="true" aria-label="Image Zoom Preview">
+    <div class="lb-toolbar">
+      <span id="lb-counter" class="px-2 tabular-nums text-white/90">1 / 1</span>
+      <span class="w-px h-4 bg-white/20"></span>
+      <button type="button" class="lb-btn" onclick="zoomLightbox(-0.35)" title="Zoom Out (-)" aria-label="Zoom Out">&minus;</button>
+      <span id="lb-zoom-level" class="min-w-[42px] text-center tabular-nums">100%</span>
+      <button type="button" class="lb-btn" onclick="zoomLightbox(0.35)" title="Zoom In (+)" aria-label="Zoom In">+</button>
+      <button type="button" class="lb-btn" onclick="resetLightboxZoom()" title="Reset Zoom (0)" aria-label="Reset Zoom">&#8634;</button>
+      <span class="w-px h-4 bg-white/20"></span>
+      <button type="button" class="lb-btn" onclick="closeLightbox()" title="Close (Esc)" aria-label="Close">&times;</button>
+    </div>
+
+    <button type="button" id="lb-prev" class="lb-nav lb-prev" onclick="moveLightboxSlide(-1)" aria-label="Previous image">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+
+    <div id="lightbox-stage">
+      <img id="lightbox-img" src="" alt="" draggable="false" />
+    </div>
+
+    <button type="button" id="lb-next" class="lb-nav lb-next" onclick="moveLightboxSlide(1)" aria-label="Next image">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+
+    <div id="lb-caption" class="lb-caption-bar"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 bg-ink text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50 border border-white/10">
+    Copied!
+  </div>
+
+  <script>
+    // 0. Elegant Preloader Curtain (0% -> 100% then slide up)
+    (function initPreloader() {
+      const preloader = document.getElementById('preloader');
+      const bar = document.getElementById('preloader-bar');
+      const pct = document.getElementById('preloader-percent');
+      if (!preloader || !bar || !pct) return;
+
+      document.body.style.overflow = 'hidden';
+      let current = 0;
+      const duration = 1500; // ~1.5 seconds
+      const startTime = performance.now();
+      function tick(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / duration);
+        // Smooth ease-out curve so it feels natural
+        const eased = 1 - Math.pow(1 - progress, 2);
+        current = Math.round(eased * 100);
+        bar.style.width = current + '%';
+        pct.textContent = current + '%';
+
+        if (progress < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          setTimeout(() => {
+            preloader.classList.add('hide');
+            document.body.style.overflow = '';
+            if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+            setTimeout(() => preloader.remove(), 950);
+          }, 300);
+        }
+      }
+      requestAnimationFrame(tick);
+    })();
+
+    // 1. Initialize Lenis Smooth Scroll + sync with GSAP ScrollTrigger
+    let lenis;
+    if (typeof Lenis !== 'undefined' && typeof gsap !== 'undefined') {
+      lenis = new Lenis({
+        duration: 1.15,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true
+      });
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      lenis.on('scroll', (e) => {
+        ScrollTrigger.update();
+        // Sync top progress bar
+        const progress = e.limit > 0 ? (e.scroll / e.limit) * 100 : 0;
+        document.getElementById('scroll-progress').style.width = progress + '%';
+      });
+
+      gsap.ticker.add((time) => {
+        lenis.raf(time * 1000);
+      });
+      gsap.ticker.lagSmoothing(0);
+
+      // Smooth anchor links via Lenis
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (e) => {
+          const targetId = anchor.getAttribute('href');
+          if (targetId && targetId.length > 1) {
+            const target = document.querySelector(targetId);
+            if (target) {
+              e.preventDefault();
+              lenis.scrollTo(target, { offset: -68 });
+            }
+          }
+        });
+      });
+
+      // 2. Hero Stagger Entrance
+      gsap.from('.hero-stagger', {
+        y: 28,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.09,
+        ease: 'power3.out',
+        clearProps: 'transform'
+      });
+
+      gsap.from('#hero-portrait-wrap', {
+        y: 36,
+        scale: 0.96,
+        opacity: 0,
+        duration: 1.0,
+        delay: 0.15,
+        ease: 'power3.out',
+        clearProps: 'transform'
+      });
+
+      // 4. Scroll-Triggered Section Reveals
+      gsap.utils.toArray('.gsap-section').forEach((section) => {
+        gsap.from(section, {
+          y: 36,
+          opacity: 0,
+          duration: 0.85,
+          ease: 'power3.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 84%',
+            once: true
+          }
+        });
+      });
+
+      // 5. Staggered Cards inside grids
+      gsap.utils.toArray('.gsap-stagger-grid').forEach((grid) => {
+        const items = grid.querySelectorAll('.gsap-stagger-item');
+        gsap.from(items, {
+          y: 28,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.1,
+          ease: 'power2.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: grid,
+            start: 'top 85%',
+            once: true
+          }
+        });
+      });
+
+      // 6. Animated Counters
+      document.querySelectorAll('.counter').forEach((el) => {
+        const target = parseInt(el.dataset.target, 10);
+        const pad = el.dataset.pad === 'true';
+        const obj = { val: 0 };
+        gsap.to(obj, {
+          val: target,
+          duration: 1.4,
+          delay: 0.4,
+          ease: 'power2.out',
+          onUpdate: () => {
+            const num = Math.round(obj.val);
+            el.textContent = pad && num < 10 ? '0' + num : num;
+          }
+        });
+      });
+
+      // 6b. Animated Entrance for Skill Pills & Contact Card
+      gsap.from('.skill-pill', {
+        scale: 0.88,
+        y: 12,
+        opacity: 0,
+        duration: 0.45,
+        stagger: 0.06,
+        ease: 'back.out(1.6)',
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: '#about',
+          start: 'top 75%',
+          once: true
+        }
+      });
+
+    } else {
+      // Fallback progress bar if CDN blocked
+      window.addEventListener('scroll', () => {
+        const winScroll = document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        document.getElementById('scroll-progress').style.width = ((winScroll / height) * 100) + '%';
+      });
+    }
+
+    // 7. Magnetic Buttons (Subtle Motion Micro-interaction)
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      document.querySelectorAll('.magnetic').forEach((btn) => {
+        btn.addEventListener('mousemove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const x = (e.clientX - rect.left - rect.width / 2) * 0.16;
+          const y = (e.clientY - rect.top - rect.height / 2) * 0.16;
+          btn.style.transform = `translate(${x}px, ${y}px)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = 'translate(0px, 0px)';
+        });
+      });
+
+      // 8. Subtle Custom Cursor Follower
+      const cursor = document.getElementById('cursor-dot');
+      let mouseX = -100, mouseY = -100;
+      let curX = -100, curY = -100;
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+      });
+      function animateCursor() {
+        curX += (mouseX - curX) * 0.18;
+        curY += (mouseY - curY) * 0.18;
+        cursor.style.left = curX + 'px';
+        cursor.style.top = curY + 'px';
+        requestAnimationFrame(animateCursor);
+      }
+      animateCursor();
+
+      document.querySelectorAll('a, button, .project-card').forEach((el) => {
+        el.addEventListener('mouseenter', () => cursor.classList.add('cursor-active'));
+        el.addEventListener('mouseleave', () => cursor.classList.remove('cursor-active'));
+      });
+    }
+
+
+    // 9. 3D Card Tilt Micro-Interaction (Desktop Only)
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      document.querySelectorAll('.tilt-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -4.5;
+          const rotateY = ((x - centerX) / centerX) * 4.5;
+          card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+    }
+
+    // 10. Scroll-Spy Active Navigation Highlight
+    const navSections = document.querySelectorAll('[id="home"], [id="about"], [id="education"], [id="projects"], [id="experience"], [id="contact"]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    function updateActiveNav() {
+      let current = 'home';
+      navSections.forEach((sec) => {
+        const top = sec.offsetTop - 160;
+        if (window.scrollY >= top) current = sec.getAttribute('id');
+      });
+      const sectionColors = {
+        home: '#F7F8F6',      // Soft Alabaster
+        about: '#F2E8EE',     // Soft Plum Blush
+        education: '#E6F0EB', // Soft Matcha Mint
+        projects: '#F4EFE4',  // Warm Cream
+        experience: '#E5EEF0',// Soft Mist Teal
+        contact: '#F4F5F2'    // Soft Sage White
+      };
+      if (sectionColors[current]) {
+        document.body.style.backgroundColor = sectionColors[current];
+      }
+      navLinks.forEach((link) => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+      });
+      document.querySelectorAll('.slide-dot').forEach((dot) => {
+        dot.classList.toggle('active', dot.getAttribute('href') === '#' + current);
+      });
+      const btt = document.getElementById('back-to-top');
+      if (btt) btt.classList.toggle('show', window.scrollY > 360);
+    }
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    updateActiveNav();
+
+
+    // 11. Typewriter Role Cycling Animation
+    const roles = [
+      'Informatics Engineering Undergraduate',
+      'Junior IoT Developer (ESP32 & Blynk)',
+      'Software System Design Enthusiast',
+      'Computer Networking & QoS Learner'
+    ];
+    let roleIdx = 0, charIdx = roles[0].length, isDeleting = true;
+    const twEl = document.getElementById('typewriter-text');
+    function typeLoop() {
+      if (!twEl) return;
+      const current = roles[roleIdx];
+      if (!isDeleting) {
+        twEl.textContent = current.substring(0, charIdx + 1);
+        charIdx++;
+        if (charIdx === current.length) {
+          isDeleting = true;
+          setTimeout(typeLoop, 1800);
+          return;
+        }
+      } else {
+        twEl.textContent = current.substring(0, charIdx - 1);
+        charIdx--;
+        if (charIdx === 0) {
+          isDeleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+        }
+      }
+      setTimeout(typeLoop, isDeleting ? 35 : 65);
+    }
+    setTimeout(typeLoop, 2000);
+
+
+    // 12. Interactive Hero Particle Constellation (reacts to mouse hover!)
+    (function initParticles() {
+      const canvas = document.getElementById('hero-particles');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w, h, particles = [];
+      const mouse = { x: null, y: null, radius: 130 };
+
+      function resize() {
+        const parent = canvas.parentElement;
+        w = canvas.width = parent.offsetWidth;
+        h = canvas.height = parent.offsetHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      canvas.parentElement.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+      });
+      canvas.parentElement.addEventListener('mouseleave', () => {
+        mouse.x = null;
+        mouse.y = null;
+      });
+
+      const count = Math.min(38, Math.floor((w * h) / 28000));
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.55,
+          vy: (Math.random() - 0.5) * 0.55,
+          r: Math.random() * 2.2 + 1.2,
+          color: i % 2 === 0 ? 'rgba(122, 62, 101, 0.35)' : 'rgba(75, 122, 99, 0.35)'
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+
+          // Draw particle
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+
+          // Connect nearby particles
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (dist < 115) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = `rgba(122, 62, 101, ${0.12 * (1 - dist / 115)})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+
+          // Connect to mouse cursor!
+          if (mouse.x !== null && mouse.y !== null) {
+            const md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+            if (md < mouse.radius) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.strokeStyle = `rgba(75, 122, 99, ${0.28 * (1 - md / mouse.radius)})`;
+              ctx.lineWidth = 1.2;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+
+    // Project Data
+    const projectsData = [
+      {
+        badge: '01 • Software Engineering',
+        title: 'BOWAR (Booking Warnet)',
+        problem: 'Walk-in internet café bookings require customers to visit on-site just to check PC availability. An online reservation system was needed to streamline scheduling.',
+        role: 'Role: Project Team Member — Key Contributions',
+        contributions: [
+          'Analyzed functional requirements for both regular/member customers and café operators.',
+          'Modeled system architecture using UML (Use Case, Activity, Sequence, and Class Diagrams).',
+          'Designed interactive UI prototypes covering user registration, login, and PC slot booking.'
+        ],
+        impact: 'Delivered a complete software system blueprint and UI prototype for online internet café computer reservations.',
+        tags: ['UML Modeling', 'System Design', 'UI Prototyping'],
+        galleryCols: 'grid-cols-1 sm:grid-cols-3',
+        images: [
+          { src: './assets/project1-ui.png', alt: 'BOWAR Login Page', cls: 'h-72 object-contain bg-[#0F1221] p-2' },
+          { src: './assets/project1-tipe-akun.png', alt: 'BOWAR Account Type Selection', cls: 'h-72 object-contain bg-[#0F1221] p-2' },
+          { src: './assets/project1-daftar.png', alt: 'BOWAR Registration Page', cls: 'h-72 object-contain bg-[#0F1221] p-2' }
+        ]
+      },
+      {
+        badge: '02 • Internet of Things',
+        title: 'IoT-Based Hydroponic Monitoring & Control System',
+        problem: 'Manual inspection of nutrient water levels and substrate moisture in lettuce hydroponic farming is time-consuming and prone to delayed irrigation.',
+        role: 'Role: System Designer — Key Contributions',
+        contributions: [
+          'Identified hardware and telemetry requirements for a closed-loop NFT hydroponic installation.',
+          'Architected ESP32 microcontroller integration with dual capacitive moisture sensors, float switch water-level sensor, and relay-controlled DC water pump.',
+          'Designed real-time remote monitoring and automated threshold alerts via MQTT and Blynk dashboard.'
+        ],
+        impact: 'Produced a comprehensive IoT system design specification ready for hardware prototyping and automated cultivation control.',
+        tags: ['ESP32', 'Moisture & Level Sensors', 'MQTT / HiveMQ', 'Blynk IoT'],
+        galleryCols: 'grid-cols-1',
+        images: [
+          { src: './assets/project2-diagram.png', alt: 'IoT Hydroponic System Diagram', cls: 'h-80 object-contain bg-canvas p-2' }
+        ]
+      },
+      {
+        badge: '03 • Network Research',
+        title: 'Campus Wi-Fi Bandwidth & Stability Analysis',
+        problem: 'Increasing concurrent active users across campus access points can degrade Wi-Fi throughput and connection stability.',
+        role: 'Role: Research Team Member — Key Contributions',
+        contributions: [
+          'Conducted empirical field measurements across four campus Wi-Fi access points during peak and off-peak hours.',
+          'Captured traffic and active client metrics using Wireshark, Fing, and iPerf.',
+          'Evaluated Quality of Service (QoS) parameters—throughput, delay, jitter, and packet loss—against TIPHON standards.'
+        ],
+        impact: 'Quantified congestion bottlenecks (identifying peak packet loss spikes up to 23.1%) to inform campus wireless optimization.',
+        tags: ['Wireshark', 'iPerf', 'Fing', 'QoS / TIPHON'],
+        galleryCols: 'grid-cols-1 sm:grid-cols-2',
+        images: [
+          { src: './assets/project3-methodology.png', alt: 'Research Methodology Flowchart', cls: 'h-80 object-contain bg-canvas p-2' },
+          { src: './assets/project3-charts.png', alt: 'Throughput and Packet Loss Charts', cls: 'h-64 object-contain bg-canvas p-2' },
+          { src: './assets/project3-charts-delay.png', alt: 'Delay and Jitter Charts', cls: 'h-64 object-contain bg-canvas p-2' },
+          { src: './assets/project3-table-metrics.png', alt: 'QoS Measurement Metrics Table', cls: 'h-64 object-contain bg-canvas p-2' },
+          { src: './assets/project3-table-category.png', alt: 'TIPHON QoS Category Table', cls: 'h-64 object-contain bg-canvas p-2' }
+        ]
+      },
+      {
+        badge: '04 • Computer Networks',
+        title: 'TP-Link Router Configuration & DHCP Setup',
+        problem: 'Multi-device local networks require proper router gateway configuration, wireless security, and automated IP allocation to maintain reliable internet sharing.',
+        role: 'Role: Practicum Team Member — Key Contributions',
+        contributions: [
+          'Assembled physical lab topology connecting TP-Link router, modem, Ethernet cabling, and client workstations.',
+          'Configured admin gateway settings, custom Wi-Fi SSID, WPA security credentials, and static/dynamic IP addressing.',
+          'Enabled DHCP server leases and verified end-to-end client connectivity across wired and wireless nodes.'
+        ],
+        impact: 'Successfully deployed a functional local area network with automated DHCP IP assignment and verified internet routing.',
+        tags: ['TP-Link Router', 'DHCP & IP Addressing', 'Cisco Packet Tracer'],
+        galleryCols: 'grid-cols-1 sm:grid-cols-2',
+        images: [
+          { src: './assets/project4-topology.png', alt: 'Cisco Packet Tracer Topology', cls: 'h-72 object-contain bg-canvas p-2' },
+          { src: './assets/project4-packettracer.png', alt: 'Router1 IP Configuration in Packet Tracer', cls: 'h-72 object-contain bg-canvas p-2' }
+        ]
+      },
+      {
+        badge: '05 • Computer Architecture',
+        title: 'Comparative Study: Linux Fedora vs. Ubuntu',
+        problem: 'Different Linux distributions vary significantly in release cycles, security enforcement, and resource overhead, requiring structured evaluation for specific user workloads.',
+        role: 'Role: Research & Presentation Team Member — Key Contributions',
+        contributions: [
+          'Deployed virtualized Fedora and Ubuntu environments using Oracle VM VirtualBox for hands-on testing.',
+          'Evaluated system architecture, package management, GNOME desktop behavior, and SELinux security modules.',
+          'Presented comparative findings and led technical Q&A sessions during Computer Architecture coursework.'
+        ],
+        impact: 'Delivered a structured OS selection framework contrasting Fedora’s cutting-edge security with Ubuntu’s stability and ecosystem support.',
+        tags: ['Linux Fedora', 'Ubuntu', 'VirtualBox', 'SELinux & GNOME'],
+        galleryCols: 'grid-cols-1 sm:grid-cols-2',
+        images: [
+          { src: './assets/project5-slide.png', alt: 'Linux Fedora vs Ubuntu Presentation Slide', cls: 'sm:col-span-2 h-72 object-contain bg-canvas p-2' },
+          { src: './assets/project5-ubuntu-terminal.png', alt: 'Ubuntu Terminal sudo apt update', cls: 'h-64 object-contain bg-[#2C001E] p-2' },
+          { src: './assets/project5-fedora-terminal.png', alt: 'Fedora Terminal sudo dnf update', cls: 'h-64 object-contain bg-[#2C001E] p-2' }
+        ]
+      },
+      {
+        badge: '06 • Management Information Systems',
+        title: 'Smart Budget Planner — Alfagift App (AI, KM & DSS)',
+        problem: 'Users often struggle to control online grocery budgets and are prone to impulsive purchases due to the lack of an integrated budgeting feature inside the app.',
+        role: 'Role: Group 4 (Universitas Paramadina) — Key Contributions',
+        contributions: [
+          'Designed the end-to-end Smart Budget Planner user flow covering budget setup, AI analysis, shopping recommendations, and checkout summary.',
+          'Applied Artificial Intelligence (AI) concepts to analyze transaction history, favorite products, and top spending categories.',
+          'Designed the Knowledge Center (Knowledge Management) and Decision Support System (DSS) features to recommend products, budget-friendly alternatives, and best promotions.'
+        ],
+        impact: 'Produced an integrated UI prototype and feature architecture that helps users plan their grocery budgets more effectively and efficiently.',
+        tags: ['Artificial Intelligence', 'Knowledge Management', 'Decision Support System', 'UI/UX Design'],
+        galleryCols: 'grid-cols-1 sm:grid-cols-3',
+        images: [
+          { src: './assets/project6-alfagift.png', alt: 'Alfagift Home Page', cls: 'h-72 object-contain bg-canvas p-1.5' },
+          { src: './assets/project6-alfagift-budget.png', alt: 'Set Budget Page', cls: 'h-72 object-contain bg-canvas p-1.5' },
+          { src: './assets/project6-alfagift-ai.png', alt: 'AI Analysis Page', cls: 'h-72 object-contain bg-canvas p-1.5' },
+          { src: './assets/project6-alfagift-rekomendasi.png', alt: 'Smart Recommendations Page', cls: 'h-72 object-contain bg-canvas p-1.5' },
+          { src: './assets/project6-alfagift-knowledge.png', alt: 'Knowledge Center Page', cls: 'h-72 object-contain bg-canvas p-1.5' },
+          { src: './assets/project6-alfagift-ringkasan.png', alt: 'Checkout Summary Page', cls: 'h-72 object-contain bg-canvas p-1.5' }
+        ]
+      }
+    ];
+
+    let pmCurrentIndex = 0;
+    let pmCurrentImages = [];
+
+    function updateCarouselUI() {
+      const track = document.getElementById('pm-carousel-track');
+      const total = pmCurrentImages.length;
+      if (!track || total === 0) return;
+
+      track.style.transform = `translateX(-${pmCurrentIndex * 100}%)`;
+      document.getElementById('pm-counter').textContent = `${pmCurrentIndex + 1} / ${total}`;
+      document.getElementById('pm-caption').textContent = pmCurrentImages[pmCurrentIndex].alt || '';
+
+      document.querySelectorAll('#pm-dots button').forEach((d, i) => {
+        d.className = i === pmCurrentIndex
+          ? 'w-5 h-2 rounded-full bg-accent transition-all cursor-pointer'
+          : 'w-2 h-2 rounded-full bg-line hover:bg-muted transition-all cursor-pointer';
+      });
+      document.querySelectorAll('#pm-thumbs .pm-thumb').forEach((t, i) => {
+        t.classList.toggle('active', i === pmCurrentIndex);
+      });
+    }
+
+    function moveSlide(step) {
+      if (pmCurrentImages.length <= 1) return;
+      pmCurrentIndex = (pmCurrentIndex + step + pmCurrentImages.length) % pmCurrentImages.length;
+      updateCarouselUI();
+    }
+
+    function goToSlide(idx) {
+      pmCurrentIndex = idx;
+      updateCarouselUI();
+    }
+
+    function openProjectModal(index) {
+      const p = projectsData[index];
+      document.getElementById('pm-badge').textContent = p.badge;
+      document.getElementById('pm-title').textContent = p.title;
+      document.getElementById('pm-problem').innerHTML = '<strong class="text-ink">Problem:</strong> ' + p.problem;
+      document.getElementById('pm-role').textContent = p.role;
+      document.getElementById('pm-impact').innerHTML = '<strong class="text-ink">Impact:</strong> ' + p.impact;
+
+      document.getElementById('pm-contributions').innerHTML = p.contributions.map(item =>
+        '<li class="flex items-start gap-2"><span class="text-accent font-bold">&bull;</span><span>' + item + '</span></li>'
+      ).join('');
+
+      document.getElementById('pm-tags').innerHTML = p.tags.map(t =>
+        '<span class="px-3 py-1 rounded-md bg-surface text-xs font-semibold text-ink">' + t + '</span>'
+      ).join('');
+
+      // Setup Carousel Slides
+      pmCurrentImages = p.images || [];
+      pmCurrentIndex = 0;
+
+      const track = document.getElementById('pm-carousel-track');
+      track.innerHTML = pmCurrentImages.map((img, i) =>
+        '<div class="pm-carousel-slide"><img src="' + img.src + '" alt="' + img.alt + '" title="Klik untuk memperbesar & zoom" onclick="openLightbox(' + i + ')" /></div>'
+      ).join('');
+
+      const hasMulti = pmCurrentImages.length > 1;
+      document.getElementById('pm-prev').style.display = hasMulti ? 'flex' : 'none';
+      document.getElementById('pm-next').style.display = hasMulti ? 'flex' : 'none';
+      document.getElementById('pm-counter').style.display = hasMulti ? 'block' : 'none';
+
+      document.getElementById('pm-dots').innerHTML = hasMulti
+        ? pmCurrentImages.map((_, i) => `<button type="button" onclick="goToSlide(${i})" aria-label="Go to slide ${i+1}"></button>`).join('')
+        : '';
+
+      document.getElementById('pm-thumbs').innerHTML = hasMulti
+        ? pmCurrentImages.map((img, i) => `<button type="button" onclick="goToSlide(${i})" class="pm-thumb ${i === 0 ? 'active' : ''}" aria-label="${img.alt}"><img src="${img.src}" alt="${img.alt}" class="w-full h-full object-contain p-0.5" /></button>`).join('')
+        : '';
+
+      updateCarouselUI();
+
+      document.getElementById('project-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      if (lenis) lenis.stop();
+    }
+
+    function closeProjectModal() {
+      document.getElementById('project-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+      if (lenis) lenis.start();
+    }
+
+    function filterProjects(category) {
+      const cards = document.querySelectorAll('.project-card');
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.classList.remove('bg-white', 'border', 'border-line', 'text-muted');
+          btn.classList.add('bg-ink', 'text-white');
+        } else {
+          btn.classList.remove('bg-ink', 'text-white');
+          btn.classList.add('bg-white', 'border', 'border-line', 'text-muted');
+        }
+      });
+      cards.forEach(card => {
+        const show = (category === 'all' || card.dataset.category === category);
+        card.style.display = show ? 'flex' : 'none';
+      });
+      if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+    }
+
+    function copyText(text, label) {
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('toast');
+        toast.textContent = label + ' copied: ' + text;
+        toast.classList.remove('opacity-0');
+        setTimeout(() => toast.classList.add('opacity-0'), 2400);
+      });
+    }
+
+    function openCVModal() {
+      document.getElementById('cv-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      if (lenis) lenis.stop();
+    }
+    function closeCVModal() {
+      document.getElementById('cv-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+      if (lenis) lenis.start();
+    }
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    ['cv-modal', 'project-modal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', function(e) {
+        if (e.target === this) {
+          if (id === 'cv-modal') closeCVModal();
+          else closeProjectModal();
+        }
+      });
+    });
+    document.addEventListener('keydown', function(e) {
+      const pmOpen = !document.getElementById('project-modal').classList.contains('hidden');
+      if (e.key === 'Escape') {
+        closeCVModal();
+        closeProjectModal();
+      } else if (pmOpen && e.key === 'ArrowRight') {
+        moveSlide(1);
+      } else if (pmOpen && e.key === 'ArrowLeft') {
+        moveSlide(-1);
+      }
+    });
+
+    // Touch swipe support for mobile users on Project Carousel
+    (function initCarouselSwipe() {
+      const wrap = document.getElementById('pm-carousel');
+      if (!wrap) return;
+      let startX = 0;
+      wrap.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+      wrap.addEventListener('touchend', (e) => {
+        const diff = startX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 40) moveSlide(diff > 0 ? 1 : -1);
+      }, { passive: true });
+    })();
+
+    // Fullscreen Lightbox + Zoom Logic
+    let lbScale = 1, lbX = 0, lbY = 0;
+    let lbDragging = false, lbStartX = 0, lbStartY = 0;
+
+    function applyLightboxTransform() {
+      const img = document.getElementById('lightbox-img');
+      const stage = document.getElementById('lightbox-stage');
+      if (!img || !stage) return;
+      img.style.transform = `translate(${lbX}px, ${lbY}px) scale(${lbScale})`;
+      document.getElementById('lb-zoom-level').textContent = Math.round(lbScale * 100) + '%';
+      stage.classList.toggle('zoomed', lbScale > 1.01);
+    }
+
+    function resetLightboxZoom() {
+      lbScale = 1; lbX = 0; lbY = 0;
+      applyLightboxTransform();
+    }
+
+    function zoomLightbox(delta) {
+      lbScale = Math.min(4, Math.max(1, +(lbScale + delta).toFixed(2)));
+      if (lbScale === 1) { lbX = 0; lbY = 0; }
+      applyLightboxTransform();
+    }
+
+    function updateLightboxContent() {
+      if (!pmCurrentImages.length) return;
+      const item = pmCurrentImages[pmCurrentIndex];
+      document.getElementById('lightbox-img').src = item.src;
+      document.getElementById('lightbox-img').alt = item.alt || '';
+      document.getElementById('lb-caption').textContent = item.alt || '';
+      document.getElementById('lb-counter').textContent = `${pmCurrentIndex + 1} / ${pmCurrentImages.length}`;
+      const hasMulti = pmCurrentImages.length > 1;
+      document.getElementById('lb-prev').style.display = hasMulti ? 'flex' : 'none';
+      document.getElementById('lb-next').style.display = hasMulti ? 'flex' : 'none';
+      resetLightboxZoom();
+    }
+
+    function openLightbox(idx) {
+      if (typeof idx === 'number') pmCurrentIndex = idx;
+      updateCarouselUI();
+      updateLightboxContent();
+      document.getElementById('lightbox-modal').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.remove('open');
+      resetLightboxZoom();
+    }
+
+    function moveLightboxSlide(step) {
+      if (pmCurrentImages.length <= 1) return;
+      moveSlide(step);
+      updateLightboxContent();
+    }
+
+    (function initLightboxInteractions() {
+      const stage = document.getElementById('lightbox-stage');
+      const img = document.getElementById('lightbox-img');
+      if (!stage || !img) return;
+
+      // Click backdrop to close (only when not zoomed and clicking outside image)
+      stage.addEventListener('click', (e) => {
+        if (e.target === stage && lbScale === 1) closeLightbox();
+      });
+
+      // Double-click image to toggle 2x zoom
+      img.addEventListener('dblclick', (e) => {
+        e.stopPropagation();
+        if (lbScale > 1) resetLightboxZoom();
+        else { lbScale = 2; applyLightboxTransform(); }
+      });
+
+      // Mouse wheel to zoom smoothly
+      stage.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        zoomLightbox(e.deltaY < 0 ? 0.25 : -0.25);
+      }, { passive: false });
+
+      // Drag to pan when zoomed in
+      stage.addEventListener('mousedown', (e) => {
+        if (lbScale <= 1) return;
+        lbDragging = true;
+        lbStartX = e.clientX - lbX;
+        lbStartY = e.clientY - lbY;
+        stage.classList.add('dragging');
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!lbDragging) return;
+        lbX = e.clientX - lbStartX;
+        lbY = e.clientY - lbStartY;
+        applyLightboxTransform();
+      });
+      window.addEventListener('mouseup', () => {
+        lbDragging = false;
+        stage.classList.remove('dragging');
+      });
+
+      // Keyboard controls inside lightbox
+      document.addEventListener('keydown', (e) => {
+        const lbOpen = document.getElementById('lightbox-modal').classList.contains('open');
+        if (!lbOpen) return;
+        if (e.key === 'Escape') { e.stopImmediatePropagation(); closeLightbox(); }
+        else if (e.key === 'ArrowRight') { e.stopImmediatePropagation(); moveLightboxSlide(1); }
+        else if (e.key === 'ArrowLeft') { e.stopImmediatePropagation(); moveLightboxSlide(-1); }
+        else if (e.key === '+' || e.key === '=') zoomLightbox(0.35);
+        else if (e.key === '-') zoomLightbox(-0.35);
+        else if (e.key === '0') resetLightboxZoom();
+      }, true);
+    })();
+
+  </script>
+</body>
+</html>
